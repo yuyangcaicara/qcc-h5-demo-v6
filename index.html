@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
+<title>2026 中小商家线上经营扶持计划</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{font-size:16px;-webkit-text-size-adjust:100%}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",sans-serif;
+  background:#f5f5f7;color:#1d1d1f;-webkit-font-smoothing:antialiased}
+#app{max-width:420px;margin:0 auto;background:#fff;min-height:100vh;
+  box-shadow:0 0 40px rgba(0,0,0,.06)}
+
+/* 顶部标签 */
+.top-bar{display:flex;align-items:center;gap:8px;padding:10px 20px;
+  font-size:12px;color:#999;background:#fafafa;border-bottom:1px solid #f0f0f0}
+.bar-badge{background:#4F46E5;color:#fff;font-size:10px;font-weight:600;
+  padding:2px 10px;border-radius:4px}
+
+/* 首屏 */
+.hero{padding:36px 24px 24px;text-align:center}
+.hero-label{display:inline-block;font-size:11px;color:#4F46E5;font-weight:600;
+  background:#F0EFFF;padding:4px 12px;border-radius:20px;margin-bottom:16px}
+.hero-title{font-size:24px;font-weight:800;line-height:1.5;color:#1d1d1f;margin-bottom:10px}
+.hero-desc{font-size:14px;color:#666;line-height:1.8}
+
+/* 内容区通用 */
+.section{padding:0 20px 20px}
+.section-card{padding:20px 18px;border-radius:16px;background:#fafafa;
+  border:1px solid #f0f0f0;margin-bottom:14px}
+.section-title{font-size:15px;font-weight:700;color:#1d1d1f;margin-bottom:12px}
+
+/* 我们在做什么 */
+.intro-text{font-size:13px;color:#555;line-height:1.8}
+.intro-text strong{color:#1d1d1f}
+
+/* 权益列表 */
+.benefit-list{display:flex;flex-direction:column;gap:10px}
+.benefit-item{display:flex;align-items:flex-start;gap:10px;
+  padding:12px 14px;border-radius:12px;background:#fff;border:1px solid #e5e7eb}
+.benefit-icon{font-size:18px;flex-shrink:0;margin-top:1px}
+.benefit-body{flex:1}
+.benefit-title{font-size:13px;font-weight:600;color:#1d1d1f;line-height:1.4;margin-bottom:2px}
+.benefit-desc{font-size:11px;color:#999;line-height:1.4}
+
+/* 门槛区 */
+.req-card{padding:18px;border-radius:16px;
+  background:linear-gradient(135deg,#FFF7ED,#FEF3C7);border:1px solid #FED7AA;
+  margin-bottom:14px}
+.req-title{font-size:15px;font-weight:700;color:#9A3412;margin-bottom:10px}
+.req-list{display:flex;flex-direction:column;gap:6px;margin-bottom:10px}
+.req-item{font-size:13px;color:#78350F;line-height:1.6;padding-left:16px;position:relative}
+.req-item::before{content:'·';position:absolute;left:0;font-weight:700}
+.req-warn{font-size:11px;color:#B45309;line-height:1.5;
+  padding-top:10px;border-top:1px solid rgba(180,83,9,.15)}
+
+/* 名额提示 */
+.quota-bar{display:flex;align-items:center;justify-content:center;gap:8px;
+  padding:14px 20px;margin:0 20px 14px;border-radius:12px;
+  background:#4F46E5;color:#fff;font-size:14px;font-weight:600}
+.quota-bar .flash{animation:flash 1.5s ease-in-out infinite}
+@keyframes flash{0%,100%{opacity:1}50%{opacity:.5}}
+
+/* 表单 */
+.form-section{padding:0 20px 20px}
+.form-card{padding:22px 18px;border-radius:16px;background:#fafafa;border:1px solid #f0f0f0}
+.form-title{font-size:16px;font-weight:700;color:#1d1d1f;margin-bottom:4px}
+.form-subtitle{font-size:12px;color:#999;margin-bottom:18px}
+.form-group{margin-bottom:16px}
+.form-label{display:block;font-size:13px;font-weight:600;color:#1d1d1f;margin-bottom:8px}
+.form-label .required{color:#EF4444;margin-left:2px}
+
+/* 文本输入 */
+.form-input{width:100%;padding:12px 14px;border:1.5px solid #e5e7eb;border-radius:10px;
+  font-size:14px;color:#1d1d1f;background:#fff;outline:none;transition:border-color .2s;
+  font-family:inherit}
+.form-input:focus{border-color:#4F46E5}
+.form-input::placeholder{color:#ccc}
+
+/* 下拉 */
+.form-select{width:100%;padding:12px 14px;border:1.5px solid #e5e7eb;border-radius:10px;
+  font-size:14px;color:#1d1d1f;background:#fff;outline:none;
+  appearance:none;-webkit-appearance:none;
+  background-image:url("data:image/svg+xml,%3Csvg width='10' height='6' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23999'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 14px center;
+  font-family:inherit}
+.form-select:focus{border-color:#4F46E5}
+
+/* 选项组（单选/多选） */
+.option-group{display:flex;flex-wrap:wrap;gap:8px}
+.option-btn{padding:8px 14px;border-radius:20px;font-size:12px;
+  border:1.5px solid #e5e7eb;background:#fff;color:#555;cursor:pointer;
+  transition:all .2s;-webkit-tap-highlight-color:transparent;white-space:nowrap}
+.option-btn:active{transform:scale(.96)}
+.option-btn.selected{border-color:#4F46E5;background:#F0EFFF;color:#4F46E5;font-weight:600}
+.option-btn.multi.selected{border-color:#4F46E5;background:#F0EFFF;color:#4F46E5}
+
+/* 提交按钮 */
+.form-submit{display:block;width:100%;padding:15px;border:0;border-radius:14px;
+  font-size:15px;font-weight:700;background:#4F46E5;color:#fff;cursor:pointer;
+  transition:all .3s;-webkit-tap-highlight-color:transparent;
+  box-shadow:0 4px 14px rgba(79,70,229,.25);margin-top:8px}
+.form-submit:active{transform:scale(.97)}
+.form-submit:disabled{background:#e5e5e5;color:#aaa;cursor:not-allowed;box-shadow:none}
+
+.form-footer{text-align:center;margin-top:12px;font-size:12px;color:#999}
+
+/* 社会证明 */
+.social-proof{display:flex;align-items:center;justify-content:center;gap:8px;
+  padding:12px 20px}
+.social-avatars{display:flex}
+.av{width:18px;height:18px;border-radius:50%;display:inline-block;
+  border:2px solid rgba(0,0,0,.04);margin-right:-6px}
+.social-text{font-size:12px;color:#999;margin-left:8px}
+
+/* 底部 */
+.trust-footer{display:flex;justify-content:center;gap:16px;
+  padding:16px 24px calc(20px + env(safe-area-inset-bottom));font-size:13px;color:#bbb}
+
+/* 成功页 */
+.success-section{display:none;padding:60px 24px;text-align:center}
+.success-icon{font-size:48px;margin-bottom:16px}
+.success-title{font-size:20px;font-weight:800;color:#1d1d1f;margin-bottom:8px}
+.success-desc{font-size:14px;color:#666;line-height:1.7}
+.success-note{margin-top:20px;padding:16px;border-radius:12px;background:#F0EFFF;
+  font-size:13px;color:#4F46E5;line-height:1.6}
+</style>
+</head>
+<body>
+<div id="app">
+
+  <!-- 顶部 -->
+  <div class="top-bar">
+    <span class="bar-badge">官方计划</span>
+    <span>腾讯广告 · 中小商家经营团队</span>
+  </div>
+
+  <!-- 首屏 -->
+  <section class="hero">
+    <span class="hero-label">2026 限额招募中</span>
+    <h1 class="hero-title">中小商家<br>线上经营扶持计划</h1>
+    <p class="hero-desc">免费指导 · 全程跟进 · 名额有限</p>
+  </section>
+
+  <!-- 我们是谁 + 目标 -->
+  <div class="section">
+    <div class="section-card">
+      <h3 class="section-title">👋 我们是谁？</h3>
+      <p class="intro-text">
+        腾讯广告官方团队。<br>
+        过去一年，我们帮助了教育、婚介、医美、摄影等多个行业的中小商家，在微信生态内从零跑通了线上获客链路。
+      </p>
+    </div>
+    <div class="section-card">
+      <h3 class="section-title">🎯 我们的目标</h3>
+      <p class="intro-text">
+        2026 年，腾讯广告将中小商家列为重点扶持方向，投入专项资源和团队推动落地。<br><br>
+        我们的目标很明确：从全国中小商家中选拔一批有增长意愿的优质商家，<strong>全程免费</strong>，提供一对一经营指导，帮你把线上获客这条路跑通。<br><br>
+        你做出效果，我们也交出成绩——<strong>双方各有所得，前提是都认真对待。</strong>
+      </p>
+    </div>
+  </div>
+
+  <!-- 入选权益 -->
+  <div class="section">
+    <div class="section-card">
+      <h3 class="section-title">🎁 入选商家将获得</h3>
+      <div class="benefit-list">
+        <div class="benefit-item">
+          <span class="benefit-icon">👤</span>
+          <div class="benefit-body">
+            <div class="benefit-title">专属顾问全程跟进</div>
+            <div class="benefit-desc">从头跟到尾，不是拉个群就完事</div>
+          </div>
+        </div>
+        <div class="benefit-item">
+          <span class="benefit-icon">📊</span>
+          <div class="benefit-body">
+            <div class="benefit-title">行业获客打法 + 真实案例拆解</div>
+            <div class="benefit-desc">你这个行业真正跑过的方法，不是通用模板</div>
+          </div>
+        </div>
+        <div class="benefit-item">
+          <span class="benefit-icon">🚀</span>
+          <div class="benefit-body">
+            <div class="benefit-title">从 0 到 1 投放陪跑</div>
+            <div class="benefit-desc">手把手带你起量，投放、内容、私域都能问</div>
+          </div>
+        </div>
+        <div class="benefit-item">
+          <span class="benefit-icon">💬</span>
+          <div class="benefit-body">
+            <div class="benefit-title">终身答疑，不限次数</div>
+            <div class="benefit-desc">后续有问题随时找，不另外收费</div>
+          </div>
+        </div>
+        <div class="benefit-item">
+          <span class="benefit-icon">⭐</span>
+          <div class="benefit-body">
+            <div class="benefit-title">官方推荐案例机会</div>
+            <div class="benefit-desc">做出效果后，有机会获得平台额外曝光</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 门槛 -->
+  <div class="section">
+    <div class="req-card">
+      <h3 class="req-title">🎯 我们希望你</h3>
+      <div class="req-list">
+        <div class="req-item">目前有明确的获客需求，不是先了解一下</div>
+        <div class="req-item">每周至少能抽出 2-3 小时配合跟进</div>
+        <div class="req-item">愿意尝试线上投放，不排斥付费推广</div>
+      </div>
+      <div class="req-warn">⚠️ 报名 ≠ 入选，我们会根据行业和经营情况逐一筛选。</div>
+    </div>
+  </div>
+
+  <!-- 名额 -->
+  <div class="quota-bar">
+    <span class="flash">⚡</span>
+    本期限额 <strong>50 名</strong>，报满截止
+  </div>
+
+  <!-- 表单 -->
+  <section class="form-section" id="formSection">
+    <div class="form-card">
+      <h3 class="form-title">📋 填写报名表</h3>
+      <p class="form-subtitle">入选后顾问 1 个工作日内加你微信</p>
+
+      <form id="applyForm">
+        <!-- 称呼 -->
+        <div class="form-group">
+          <label class="form-label">怎么称呼您<span class="required">*</span></label>
+          <input class="form-input" type="text" id="fname" placeholder="例：张总 / 李姐" required>
+        </div>
+
+        <!-- 行业 -->
+        <div class="form-group">
+          <label class="form-label">您的行业<span class="required">*</span></label>
+          <select class="form-select" id="findustry" required>
+            <option value="" disabled selected>请选择</option>
+            <option>教育培训</option>
+            <option>婚介 / 婚恋</option>
+            <option>宠物服务</option>
+            <option>婚纱摄影</option>
+            <option>医美 / 健康</option>
+            <option>口腔</option>
+            <option>专业摄影</option>
+            <option>房产 / 家装</option>
+            <option>护理 / 月嫂</option>
+            <option>餐饮</option>
+            <option>零售 / 电商</option>
+            <option>其他</option>
+          </select>
+        </div>
+
+        <!-- 经营年限 -->
+        <div class="form-group">
+          <label class="form-label">经营多久了<span class="required">*</span></label>
+          <div class="option-group" data-field="fyears" data-type="single">
+            <span class="option-btn">不到 1 年</span>
+            <span class="option-btn">1-3 年</span>
+            <span class="option-btn">3 年以上</span>
+          </div>
+        </div>
+
+        <!-- 团队规模 -->
+        <div class="form-group">
+          <label class="form-label">目前团队规模<span class="required">*</span></label>
+          <div class="option-group" data-field="fteam" data-type="single">
+            <span class="option-btn">就我自己</span>
+            <span class="option-btn">2-5 人</span>
+            <span class="option-btn">5-20 人</span>
+            <span class="option-btn">20 人以上</span>
+          </div>
+        </div>
+
+        <!-- 现在怎么找客户 -->
+        <div class="form-group">
+          <label class="form-label">现在主要怎么找客户<span class="required">*</span></label>
+          <div class="option-group" data-field="fmethod" data-type="multi">
+            <span class="option-btn multi">老客户转介绍</span>
+            <span class="option-btn multi">线下地推 / 门店</span>
+            <span class="option-btn multi">短视频 / 直播</span>
+            <span class="option-btn multi">朋友圈 / 社群</span>
+            <span class="option-btn multi">投过广告</span>
+            <span class="option-btn multi">外卖 / 电商平台</span>
+            <span class="option-btn multi">基本没有稳定渠道</span>
+          </div>
+        </div>
+
+        <!-- 投放经验 -->
+        <div class="form-group">
+          <label class="form-label">试过线上推广/投广告吗<span class="required">*</span></label>
+          <div class="option-group" data-field="fads" data-type="single">
+            <span class="option-btn">没试过</span>
+            <span class="option-btn">试过，效果不好</span>
+            <span class="option-btn">正在投，想优化</span>
+          </div>
+        </div>
+
+        <!-- 预算 -->
+        <div class="form-group">
+          <label class="form-label">每月能接受的推广投入<span class="required">*</span></label>
+          <div class="option-group" data-field="fbudget" data-type="single">
+            <span class="option-btn">先了解，暂不投入</span>
+            <span class="option-btn">3000 以内</span>
+            <span class="option-btn">3000-10000</span>
+            <span class="option-btn">10000 以上</span>
+          </div>
+        </div>
+
+        <!-- 最想解决的问题 -->
+        <div class="form-group">
+          <label class="form-label">最希望解决什么问题<span class="required">*</span></label>
+          <div class="option-group" data-field="fpain" data-type="single">
+            <span class="option-btn">不知道怎么开始</span>
+            <span class="option-btn">有客户但不够多</span>
+            <span class="option-btn">获客成本太高</span>
+            <span class="option-btn">有流量不会转化</span>
+          </div>
+        </div>
+
+        <!-- 微信号 -->
+        <div class="form-group">
+          <label class="form-label">您的微信号<span class="required">*</span></label>
+          <input class="form-input" type="text" id="fwechat" placeholder="入选后顾问通过此微信联系您" required>
+        </div>
+
+        <button class="form-submit" type="submit" id="submitBtn">提交报名</button>
+      </form>
+
+      <p class="form-footer">提交即视为同意接受顾问联系</p>
+    </div>
+  </section>
+
+  <!-- 社会证明 -->
+  <div class="social-proof">
+    <span class="social-avatars">
+      <i class="av" style="background:#FF6B6B"></i>
+      <i class="av" style="background:#4ECDC4"></i>
+      <i class="av" style="background:#45B7D1"></i>
+      <i class="av" style="background:#96CEB4"></i>
+      <i class="av" style="background:#FFA07A"></i>
+    </span>
+    <span class="social-text">已有 <strong>327</strong> 位商家提交报名</span>
+  </div>
+
+  <!-- 底部 -->
+  <footer class="trust-footer">
+    <span>🏢 腾讯广告官方</span>
+    <span>🔒 信息严格保密</span>
+    <span>✅ 全程免费</span>
+  </footer>
+
+  <!-- 成功页 -->
+  <section class="success-section" id="successSection">
+    <div class="success-icon">🎉</div>
+    <h2 class="success-title">报名已提交！</h2>
+    <p class="success-desc">我们会在 <strong>1 个工作日内</strong> 完成筛选<br>入选后顾问将主动添加您的微信</p>
+    <div class="success-note">
+      💡 小提示：请留意微信好友申请<br>
+      顾问微信昵称含「腾讯广告」字样
+    </div>
+  </section>
+
+</div>
+
+<script>
+// 选项按钮交互
+document.querySelectorAll('.option-group').forEach(group => {
+  const type = group.dataset.type; // single / multi
+  group.addEventListener('click', e => {
+    const btn = e.target.closest('.option-btn');
+    if (!btn) return;
+    if (type === 'single') {
+      group.querySelectorAll('.option-btn').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+    } else {
+      btn.classList.toggle('selected');
+    }
+  });
+  // touchend 兼容
+  group.addEventListener('touchend', e => {
+    const btn = e.target.closest('.option-btn');
+    if (!btn) return;
+    e.preventDefault();
+    if (type === 'single') {
+      group.querySelectorAll('.option-btn').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+    } else {
+      btn.classList.toggle('selected');
+    }
+  });
+});
+
+// 表单提交
+document.getElementById('applyForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+
+  // 检查所有 option-group 至少选了一个
+  const groups = document.querySelectorAll('.option-group');
+  let allFilled = true;
+  groups.forEach(g => {
+    if (!g.querySelector('.selected')) allFilled = false;
+  });
+  if (!allFilled) {
+    alert('请完整填写所有选项');
+    return;
+  }
+
+  // 收集数据（demo 直接打印）
+  const data = {
+    name: document.getElementById('fname').value,
+    industry: document.getElementById('findustry').value,
+    wechat: document.getElementById('fwechat').value,
+  };
+  groups.forEach(g => {
+    const field = g.dataset.field;
+    const selected = Array.from(g.querySelectorAll('.selected')).map(b => b.textContent);
+    data[field] = selected.join(', ');
+  });
+  console.log('报名数据:', data);
+
+  // 显示成功页
+  document.getElementById('formSection').style.display = 'none';
+  document.querySelector('.social-proof').style.display = 'none';
+  document.querySelector('.trust-footer').style.display = 'none';
+  document.querySelector('.quota-bar').style.display = 'none';
+  document.getElementById('successSection').style.display = 'block';
+
+  // 滚动到顶部
+  window.scrollTo({top: 0, behavior: 'smooth'});
+});
+</script>
+</body>
+</html>
